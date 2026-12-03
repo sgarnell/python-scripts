@@ -41,6 +41,7 @@ agent land on the **`muse`** branch first and are merged by hand.
 | `make_mode_block_eq9.py` | Teaching figure: equation (9) on a toy — mode layers, the $\omega$ weights, the blend $M$ | matplotlib |
 | `make_outer_product.py` | Teaching figure: how a column × a row builds one mode's layer (the outer product) | matplotlib |
 | `make_eq8_9_slides.py` | Three slides working equations (8)–(10) on the reference run's real numbers (G01 → G09) | numpy, matplotlib + run data |
+| `make_lex_811_iaf.py` | Izhikevich lexicon figure §8.1.1 (integrate-and-fire: portrait, pulse strip, trace) plus an animated HTML companion | numpy, matplotlib |
 | `make_experiment_overview.py` | Overview slide for the Bruno anesthetic experiment (hypothesis, circuit, four legs) | matplotlib |
 | `make_what_counts.py` | Companion slide: what would count as the cognitive link (the three criteria) | matplotlib |
 | `check_project_move.py` | Read-only pre-move checker for JetBrains project folders | Python 3, standard library only |
@@ -373,6 +374,27 @@ else beside the script (or in the current folder), else in a
 `data/processed/hDelta_ABH_FB_15pre_001_merged_data_v1/` folder
 beside the script. On loading, the script verifies that
 G01 → G09 is the largest $|P|$ of the 132 ordered group pairs.
+
+### `make_lex_811_iaf.py` — integrate-and-fire (§8.1.1), picture + animation
+
+```bash
+python3 make_lex_811_iaf.py
+```
+
+Writes `lex-811-iaf.png` and `lex-811-iaf.html` to the `output/`
+folder. The picture is the first figure of the Izhikevich chapter 8
+lexicon: one variable, so the flow lives on a line — the portrait shows
+the neuron's own rule with no input (blue, rest −70) and under each
+pulse (purple: weak +1.4 mV/ms lift, rest would be −56; strong
++2.6 mV/ms, rest would be −44, past the −50 threshold), the reset drawn
+as a jump, and the input on its own $I(t)$ strip aligned with the
+$V(t)$ trace. The HTML is a standalone page that embeds the exact PNG
+and animates it: a blue orb rides $V(t)$, an orange orb rides $I(t)$,
+one orb per rule line tracks the current $V$ on the portrait (the rule
+in force is bright), and the jump arc flashes at each reset. Open it
+in any browser; play/pause and speed controls are at the bottom.
+
+Needs numpy and matplotlib.
 
 ### `make_experiment_overview.py` — the Bruno experiment on one slide
 
