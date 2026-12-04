@@ -42,6 +42,7 @@ agent land on the **`muse`** branch first and are merged by hand.
 | `make_outer_product.py` | Teaching figure: how a column × a row builds one mode's layer (the outer product) | matplotlib |
 | `make_eq8_9_slides.py` | Three slides working equations (8)–(10) on the reference run's real numbers (G01 → G09) | numpy, matplotlib + run data |
 | `make_lex_811_iaf.py` | Izhikevich lexicon figure §8.1.1 (integrate-and-fire: portrait, pulse strip, trace) plus an animated HTML companion | numpy, matplotlib |
+| `make_lex_812_raf.py` | Izhikevich lexicon figure §8.1.2 (resonate-and-fire: stable vs unstable rows) plus a live interactive explorer GUI | numpy, matplotlib (+ a GUI backend for the explorer) |
 | `make_experiment_overview.py` | Overview slide for the Bruno anesthetic experiment (hypothesis, circuit, four legs) | matplotlib |
 | `make_what_counts.py` | Companion slide: what would count as the cognitive link (the three criteria) | matplotlib |
 | `check_project_move.py` | Read-only pre-move checker for JetBrains project folders | Python 3, standard library only |
@@ -395,6 +396,29 @@ in force is bright), and the jump arc flashes at each reset. Open it
 in any browser; play/pause and speed controls are at the bottom.
 
 Needs numpy and matplotlib.
+
+### `make_lex_812_raf.py` — resonate-and-fire (§8.1.2), picture + live explorer
+
+```bash
+python3 make_lex_812_raf.py            # save the PNG, then open the explorer
+python3 make_lex_812_raf.py --image    # save the PNG only
+```
+
+Writes `lex-812-raf.png` to the `output/` folder: two rows comparing
+stability in $\dot z = (b + i\omega) z + I$ — a stable focus
+($b = -0.05$) rung by a steady pulse ($I = 0.1$ moves the focus to
+$(0.08, 0.38)$, below threshold; $I = 0.2$ would overshoot and fire on
+the first swing), and an unstable focus ($b = +0.05$) that a single
+brief kick turns into a self-sustained pacemaker. The explorer is one
+live system instead of two frozen rows: sliders for $b$ (drag it
+through zero to watch the spiral-in become a spiral-out), $\omega$
+and the pulse amplitude, buttons for a held pulse, a kick, pause and
+clear, presets for the two regimes and the $b = 0$ boundary, a live
+phase plane and a scrolling $y(t)$ trace.
+
+Needs numpy and matplotlib; the explorer also needs an interactive
+backend (TkAgg or QtAgg — the script tries both). `--image` needs
+neither.
 
 ### `make_experiment_overview.py` — the Bruno experiment on one slide
 
